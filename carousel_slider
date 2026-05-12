@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+class CarouselOptions {
+  final double aspectRatio;
+  final bool autoplay;
+  final bool enlargeCenterPage;
+  final double viewportFraction;
+  final Function(int, dynamic)? onPageChanged;
+
+  CarouselOptions({
+    required this.aspectRatio,
+    required this.autoplay,
+    required this.enlargeCenterPage,
+    required this.viewportFraction,
+    this.onPageChanged,
+  });
+}
+
+class CarouselSlider extends StatelessWidget {
+  const CarouselSlider({
+    super.key,
+    required this.items,
+    required this.options,
+  });
+
+  final List<Widget> items;
+  final CarouselOptions options;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 200,
+      child: PageView(
+        children: items,
+        onPageChanged: (index) {
+          if (options.onPageChanged != null) {
+            options.onPageChanged!(index, null);
+          }
+        },
+      ),
+    );
+  }
+}
